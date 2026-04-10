@@ -132,7 +132,13 @@ extern uint32_t _sstack;
  * @brief   ARM Cortex-M specific exception return value, that triggers the
  *          return to the task mode stack pointer
  */
-#define EXCEPT_RET_TASK_MODE        (0xfffffffd)
+//#define EXCEPT_RET_TASK_MODE        (0xfffffffd)
+
+#ifndef TZ_NS_IMAGE
+ #define EXCEPT_RET_TASK_MODE        (0xFFFFFFFD)
+#else
+ #define EXCEPT_RET_TASK_MODE        (0xFFFFFFAC)
+#endif
 
 char *thread_stack_init(thread_task_func_t task_func,
                              void *arg,
@@ -286,7 +292,7 @@ void NORETURN cpu_switch_context_exit(void)
      * That might lead to this thread's FPU lazy stacking / FPCAR to stay active.
      */
     __set_FPSCR(0);
-    __set_CONTROL(__get_CONTROL() & (~(CONTROL_FPCA_Msk)));
+    __set_CONTROL(__get_CONTROL() & ~(CONTROL_FPCA_Msk));
 #endif
 
     /* enable IRQs to make sure the PENDSV interrupt is reachable */

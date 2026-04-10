@@ -106,6 +106,7 @@ pm_blocker_t pm_get_blocker(void)
 }
 
 #ifndef PROVIDES_PM_LAYERED_OFF
+__attribute__((weak))
 void pm_off(void)
 {
     irq_disable();

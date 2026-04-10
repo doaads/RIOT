@@ -384,6 +384,7 @@ static inline void wait_for_tx_complete(uart_t uart)
 }
 #endif
 
+__attribute__((weak))
 void uart_write(uart_t uart, const uint8_t *data, size_t len)
 {
     assert(uart < UART_NUMOF);
@@ -453,6 +454,7 @@ void uart_write(uart_t uart, const uint8_t *data, size_t len)
     wait_for_tx_complete(uart);
 #endif
 }
+
 
 void uart_poweron(uart_t uart)
 {

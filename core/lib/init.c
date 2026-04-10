@@ -103,6 +103,12 @@ static void *idle_thread(void *arg)
 
 void kernel_init(void)
 {
+//#ifdef TZ_NS_IMAGE
+//    main_trampoline(NULL);
+//    while (1) {}
+//    return;
+//#endif
+
     if (!IS_USED(MODULE_CORE_THREAD)) {
         /* RIOT without threads */
         main_trampoline(NULL);

@@ -33,6 +33,7 @@ void hwrng_init(void)
     /* no need for initialization */
 }
 
+__attribute__((weak))
 void hwrng_read(void *buf, unsigned int num)
 {
     unsigned int count = 0;

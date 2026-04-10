@@ -334,6 +334,7 @@ void _wlx5xx_init_subghz_debug_pins(void)
 #endif
 }
 
+#ifndef TZ_NS_IMAGE
 static void swj_init(void)
 {
 #if defined(CPU_FAM_STM32F1)
@@ -353,26 +354,30 @@ static void swj_init(void)
     }
 #endif
 }
+#endif
 
 void cpu_init(void)
 {
     /* initialize the Cortex-M core */
     cortexm_init();
-    /* enable PWR module */
-#if defined(CPU_FAM_STM32U5)
+
+#ifndef TZ_NS_IMAGE
+/* secure-only peripherials */
+  /* enable PWR module */
+  #if defined(CPU_FAM_STM32U5)
     periph_clk_en(AHB3, RCC_AHB3ENR_PWREN);
 #elif !defined(CPU_FAM_STM32WB) && !defined(CPU_FAM_STM32MP1) &&  \
     !defined(CPU_FAM_STM32WL)
     periph_clk_en(APB1, BIT_APB_PWREN);
-#endif
-#if defined(CPU_FAM_STM32F0) || defined(CPU_FAM_STM32F1) || \
+  #endif
+  #if defined(CPU_FAM_STM32F0) || defined(CPU_FAM_STM32F1) || \
     defined(CPU_FAM_STM32F2) || defined(CPU_FAM_STM32F3) || \
     defined(CPU_FAM_STM32F4) || defined(CPU_FAM_STM32F7) || \
     defined(CPU_FAM_STM32L1)
     _gpio_init_ain();
     _rdp_check();
-#endif
-#if !defined(CPU_FAM_STM32MP1) || IS_USED(MODULE_STM32MP1_ENG_MODE)
+  #endif
+  #if !defined(CPU_FAM_STM32MP1) || IS_USED(MODULE_STM32MP1_ENG_MODE)
     /* initialize the system clock as configured in the periph_conf.h */
     stmclk_init_sysclk();
 #endif
@@ -384,13 +389,13 @@ void cpu_init(void)
     early_init();
 
     swj_init();
-
     /* trigger static peripheral initialization */
     periph_init();
 
     if (IS_ACTIVE(CONFIG_STM32_WLX5XX_SUBGHZ_DEBUG)) {
         _wlx5xx_init_subghz_debug_pins();
     }
+#endif
 }
 
 void backup_ram_init(void)

@@ -406,6 +406,7 @@ int uart_mode(uart_t uart, uart_data_bits_t data_bits, uart_parity_t parity,
  * @param[in] len           number of bytes to send
  *
  */
+
 void uart_write(uart_t uart, const uint8_t *data, size_t len);
 
 /**
