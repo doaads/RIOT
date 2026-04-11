@@ -36,6 +36,7 @@ SRC +=  fe_low_mem.c
 SRC +=  ge_low_mem.c
 SRC +=  sp_int.c
 SRC +=  sp_c32.c
+SRC +=  ecc.c
 
 
 include $(RIOTBASE)/Makefile.base

@@ -80,16 +80,6 @@ extern "C" {
  */
 void cortexm_init(void);
 
-static inline uint32_t get_security_state(void) {
-    uint32_t result;
-    __asm volatile (
-        "mrs %0, CONTROL_NS\n" // Some cores have CONTROL_NS to check NS state
-        : "=r" (result)
-    );
-    return result & 1; // 0 = Secure, 1 = Non-Secure
-}
-
-
 /**
  * @brief   Initialize Cortex-M FPU
  *
@@ -103,12 +93,7 @@ static inline void cortexm_init_fpu(void)
 {
     /* initialize the FPU on Cortex-M4F CPUs */
 #if (defined(CPU_CORE_CORTEX_M33) || defined(CPU_CORE_CORTEX_M4F) || defined(CPU_CORE_CORTEX_M7)) && defined(MODULE_CORTEXM_FPU)
-    /* give full access to the FPU */
-    //if (!get_security_state()) {
-        SCB->CPACR |= (uint32_t)CORTEXM_SCB_CPACR_FPU_ACCESS_FULL;
-    //} else {
-    //  SCB_NS->CPACR |= (uint32_t)CORTEXM_SCB_CPACR_FPU_ACCESS_FULL;
-    //}
+    SCB->CPACR |= (uint32_t)CORTEXM_SCB_CPACR_FPU_ACCESS_FULL;
 #endif
 }
 

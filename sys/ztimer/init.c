@@ -286,6 +286,9 @@ void ztimer_init(void)
 {
 /* Step 4: initialize used ztimer-periphery */
 #if INIT_ZTIMER_TIMER
+#ifdef TZ_NS_IMAGE
+    return;
+#endif
     LOG_DEBUG(
         "ztimer_init(): ZTIMER_TIMER using periph timer %u, freq %lu, width %u\n",
         CONFIG_ZTIMER_USEC_DEV, ZTIMER_TIMER_FREQ,
